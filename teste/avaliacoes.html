@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ARK · Teste de avaliações</title>
+<style>
+  :root{--bg:#0f1b2d;--card:#16243a;--tx:#eef2f7;--mut:#9fb0c6;--pri:#2f6bff}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:28px 16px}
+  h1{font-size:22px;margin:0 0 4px}p{margin:6px 0}.mut{color:var(--mut)}
+  .passo{background:var(--card);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .passo h2{font-size:16px;margin:0 0 6px}
+  input{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #2b3e5c;background:#0c1626;color:var(--tx);font:inherit}
+  .favs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  a.arrastar{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--pri);color:#fff;text-decoration:none;font-weight:600;cursor:grab}
+  a.arrastar::before{content:"✋ "}a.arrastar.off{opacity:.35;pointer-events:none}
+  ol{padding-left:20px;margin:6px 0}code{background:#0c1626;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>ARK · Teste "Minhas avaliações"</h1>
+  <p class="mut">Versão de teste. Não divulgar para a equipe.</p>
+
+  <section class="passo">
+    <h2>1. Seu código do npoint</h2>
+    <input id="cod" placeholder="cole aqui o seu código (o mesmo do favorito ARK Genesys)">
+  </section>
+
+  <section class="passo">
+    <h2>2. Arraste os dois para a barra de favoritos</h2>
+    <div class="favs">
+      <a class="arrastar off" id="fav-g">ARK Genesys (teste)</a>
+      <a class="arrastar" id="fav-a">ARK Avaliações (teste)</a>
+    </div>
+    <p class="mut">O "ARK Genesys (teste)" é o ARK de sempre com o bloco de avaliações. Para voltar ao normal, é só usar o favorito ARK Genesys antigo.</p>
+  </section>
+
+  <section class="passo">
+    <h2>3. Como testar</h2>
+    <ol>
+      <li>No Genesys, clique em <b>ARK Genesys (teste)</b> e abra o painel na aba <b>Resumo</b>.</li>
+      <li>Em <b>Minhas avaliações (teste)</b>, clique em <b>Abrir relatório</b>.</li>
+      <li>Na aba do relatório, espere carregar e clique em <b>ARK Avaliações (teste)</b>. Deve aparecer "Ligado ao ARK do Genesys ✓".</li>
+      <li>Deixe a aba do relatório aberta (sem recarregar) e veja se o "relatório: data/hora" muda sozinho com o tempo.</li>
+    </ol>
+  </section>
+</main>
+<script>
+  var BASE = 'https://ianvictor.github.io/assistente-atendimento-producao/teste/';
+  var LOOKER = "!function(){\"use strict\";var e=\"__arkAval\";if(window[e])window[e].ler(!0);else{var t=\"https://apps.sae1.pure.cloud\",n=\"\",r=!1,o=0,a=null,i=0,l=0,c=function(e){return e?String(e.getAttribute&&e.getAttribute(\"title\")||e.textContent||\"\").replace(/\\s+/g,\" \").trim():\"\"},u=function(e){return e?String(e.textContent||\"\").replace(/\\s+/g,\" \").trim():\"\"},d=document.createElement(\"div\");Object.assign(d.style,{position:\"fixed\",right:\"14px\",bottom:\"14px\",zIndex:2147483647,width:\"290px\",background:\"#0f1b2d\",color:\"#fff\",borderRadius:\"12px\",padding:\"10px 12px\",font:\"12px/1.4 Roboto, Arial, sans-serif\",boxShadow:\"0 6px 24px rgba(0,0,0,.35)\"});var s=document.createElement(\"div\");Object.assign(s.style,{display:\"flex\",alignItems:\"center\",justifyContent:\"space-between\",fontWeight:700,marginBottom:\"4px\"});var p=document.createElement(\"span\");p.textContent=\"ARK · Avaliações (teste)\";var m=document.createElement(\"span\"),f=function(e,t,n){var r=document.createElement(\"button\");return r.type=\"button\",r.textContent=e,r.title=t,Object.assign(r.style,{marginLeft:\"4px\",background:\"#22324a\",color:\"#fff\",border:0,borderRadius:\"6px\",padding:\"2px 8px\",cursor:\"pointer\",font:\"inherit\"}),r.addEventListener(\"click\",n),m.appendChild(r),r};f(\"Enviar\",\"Lê de novo e manda para o ARK agora\",function(){A(!0)}),f(\"×\",\"Desligar\",function(){S()}),s.appendChild(p),s.appendChild(m);var y=document.createElement(\"div\"),g=document.createElement(\"div\");g.style.opacity=\".8\";var b=document.createElement(\"div\");Object.assign(b.style,{opacity:\".6\",fontSize:\"11px\"}),[s,y,g,b].forEach(function(e){d.appendChild(e)}),document.body.appendChild(d),window.addEventListener(\"message\",w),window[e]={ler:A,destroy:S},window.opener?x(\"Procurando o ARK do Genesys...\"):x('Esta aba não foi aberta pelo ARK. Feche-a e use o botão \"Abrir relatório\" no Resumo do ARK (Genesys).',!0),(a=new MutationObserver(function(e){e.every(function(e){return d.contains(e.target)})||(clearTimeout(i),i=setTimeout(function(){A(!1)},1500))})).observe(document.body,{subtree:!0,childList:!0,characterData:!0}),l=setInterval(function(){A(!1)},3e4),A(!0)}function v(){var e=/\\d{1,2} de [^-]+ de \\d{4} - \\d{1,2} de .+ de \\d{4}/,t=Array.prototype.find.call(document.querySelectorAll(\"mat-icon\"),function(e){return\"calendar_today\"===u(e)}),n=t&&u(t.parentElement).match(e);if(n)return n[0];var r=Array.prototype.find.call(document.querySelectorAll(\".cdk-describedby-message-container div\"),function(t){return e.test(u(t))});return r?u(r).match(e)[0]:\"\"}function A(e){var a=function(){var e=Array.prototype.slice.call(document.querySelectorAll(\"upgraded-table\")),t=function(e){return Array.prototype.map.call(e.querySelectorAll(\".centerHeaderRow .colName\"),c)},n=e.find(function(e){return t(e).some(function(e){return/csat|id atendimento/i.test(e)})})||e[0];if(!n)return{cab:[],linhas:[],paginas:\"\"};var r=Array.prototype.map.call(n.querySelectorAll(\".centerColsContainer .row\"),function(e){return Array.prototype.map.call(e.querySelectorAll(\".cell\"),c)}).filter(function(e){return e.length&&e.some(Boolean)});return{cab:t(n),linhas:r,paginas:u(n.querySelector(\".pageLabel\"))}}(),i={tipo:\"aa-aval\",evento:\"dados\",kpis:Array.prototype.map.call(document.querySelectorAll(\"ng2-canvas-component.kpi-metric\"),function(e){var t=Array.prototype.find.call(e.querySelectorAll(\".compare-label span\"),function(e){return!e.hidden&&u(e)}),n=u(t),r=e.querySelector(\".compare-label svg polygon\");if(r&&n&&!/^[-−+]/.test(n)){var o=(r.getAttribute(\"points\")||\"\").trim().split(/\\s+/).map(function(e){return e.split(\",\").map(Number)}).find(function(e){return 12===e[0]});o&&(n=(o[1]>12?\"−\":\"+\")+n)}return{nome:u(e.querySelector(\".chart-title\")),valor:u(e.querySelector(\".value-label\")),comp:n}}).filter(function(e){return e.nome&&e.valor}),cab:a.cab,linhas:a.linhas,paginas:a.paginas,periodo:v(),atualizado:u(document.querySelector(\".updateMsg\"))},l=JSON.stringify(i),d=l!==n;(d||e)&&(n=l,function(e){if(!window.opener)return!1;try{return window.opener.postMessage(e,t),!0}catch(e){return!1}}(i)&&!r&&(o=setTimeout(h,4e3)));var s=new Date;g.textContent=i.kpis.length+\" indicadores · \"+i.linhas.length+\" avaliações\"+(i.paginas?\" (\"+i.paginas+\")\":\"\")+\" · lido \"+(\"0\"+s.getHours()).slice(-2)+\":\"+(\"0\"+s.getMinutes()).slice(-2)+\":\"+(\"0\"+s.getSeconds()).slice(-2)+(d?\" (mudou)\":\"\"),b.textContent=i.atualizado||\"\"}function h(){r||x('Sem resposta do ARK. Abra este relatório pelo botão \"Abrir relatório\" do ARK no Genesys.',!0)}function x(e,t){y.textContent=e,y.style.color=t?\"#ffb4a9\":\"#9be7a5\"}function w(e){e.origin===t&&e.data&&(\"aa-aval-ok\"===e.data.tipo&&(r=!0,clearTimeout(o),x(\"Ligado ao ARK do Genesys ✓\")),\"aa-aval-pedir\"===e.data.tipo&&A(!0))}function S(){clearInterval(l),clearTimeout(i),clearTimeout(o),a&&a.disconnect(),window.removeEventListener(\"message\",w),d.remove(),delete window[e]}}();";
+  var $ = function (id) { return document.getElementById(id); };
+  $('fav-a').href = 'javascript:' + encodeURIComponent(LOOKER);
+  function idNpoint(v) { var m = String(v || '').trim().match(/([a-z0-9]{12,})\/?$/i); return m && m[1] !== 'e5f1fac3afdba67c0fdc' ? m[1] : ''; }
+  function montar() {
+    var id = idNpoint($('cod').value), g = $('fav-g');
+    g.classList.toggle('off', !id);
+    g.href = "javascript:(function(){window.AA_NPOINT='" + id + "';var s=document.createElement('script');s.src='" + BASE + "assistente.js?v='+Date.now();document.body.appendChild(s);})()";
+  }
+  $('cod').addEventListener('input', montar);
+  var np = (location.search.match(/[?&]np=([^&]+)/) || [])[1];
+  if (np) $('cod').value = decodeURIComponent(np);
+  montar();
+  document.querySelectorAll('a.arrastar').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); alert('Não clique: arraste até a barra de favoritos.'); }); });
+</script>
+</body>
+</html>
