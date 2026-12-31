@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ARK · Revan teste</title>
+<style>
+:root{--bg:#0f1b2d;--card:#16243a;--tx:#eef2f7;--mut:#9fb0c6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px}h1{font-size:22px;margin:0 0 4px}.mut{color:var(--mut)}
+.passo{background:var(--card);border-radius:12px;padding:14px 16px;margin:14px 0}.passo h2{font-size:16px;margin:0 0 6px}
+input{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #2b3e5c;background:#0c1626;color:var(--tx);font:inherit}
+a.arrastar{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:999px;background:#2f6bff;color:#fff;text-decoration:none;font-weight:600;cursor:grab}
+a.arrastar::before{content:"✋ "}a.arrastar.off{opacity:.35;pointer-events:none}
+</style></head><body><main>
+<h1>ARK · Revan (teste) · Verificar torre</h1><p class="mut">Versão de teste. Não divulgar para a equipe.</p>
+<section class="passo"><h2>1. Seu código do ARK</h2><input id="cod" placeholder="o mesmo do favorito ARK Genesys"></section>
+<section class="passo"><h2>2. Arraste para a barra de favoritos</h2><a class="arrastar off" id="fav">ARK Revan (teste)</a>
+<p class="mut">Use no lugar do ARK Revan de sempre só para testar. Para voltar ao normal, use o favorito antigo.</p></section>
+<section class="passo"><h2>3. Como testar</h2><p>No Revan, clique no favorito e abra um cliente. Ao lado de <b>CONTRATOS</b> aparece <b>VERIFICAR TORRE</b> (com borda amarela quando o contrato tem FWA ou 5G no texto). Na primeira vez ele pede o link da planilha de torres com problema: cole e clique em Salvar. O link fica só no seu navegador.</p></section>
+</main><script>
+var BASE='https://ianvictor.github.io/assistente-atendimento-producao/teste/';
+var $=function(i){return document.getElementById(i)};
+function idNp(v){var m=String(v||'').trim().match(/([a-z0-9]{12,})\/?$/i);return m&&m[1]!=='e5f1fac3afdba67c0fdc'?m[1]:''}
+function montar(){var id=idNp($('cod').value),a=$('fav');a.classList.toggle('off',!id);
+a.href="javascript:(function(){window.AA_NPOINT='"+id+"';var s=document.createElement('script');s.src='"+BASE+"revan.js?v='+Date.now();document.body.appendChild(s);})()";}
+$('cod').addEventListener('input',montar);var np=(location.search.match(/[?&]np=([^&]+)/)||[])[1];if(np)$('cod').value=decodeURIComponent(np);montar();
+$('fav').addEventListener('click',function(e){e.preventDefault();alert('Não clique: arraste até a barra de favoritos.')});
+</script></body></html>
